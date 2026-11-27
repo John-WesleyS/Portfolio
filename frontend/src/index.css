@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark-violet: #0f0c20;
+    --text-primary: #e2d9f3;
+    --text-secondary: #cbd5f5;
+    --text-tertiary: #94a3b8;
+    --accent-violet: #8b5cf6;
+    --accent-light: #a78bfa;
+    --surface-dark: rgba(24, 20, 48, 0.75);
+    --surface-border: rgba(139, 92, 246, 0.22);
+    --bg-gradient-start: #1f1638;
+    --bg-gradient-end: #0f0c20;
+  }
+
+  [data-theme="light"] {
+    --bg-dark-violet: #f9f8ff;
+    --text-primary: #111827;
+    --text-secondary: #1f2937;
+    --text-tertiary: #374151;
+    --accent-violet: #6d28d9;
+    --accent-light: #7c3aed;
+    --surface-dark: rgba(255, 255, 255, 0.92);
+    --surface-border: rgba(109, 40, 217, 0.22);
+    --bg-gradient-start: #f7f5ff;
+    --bg-gradient-end: #f9f8ff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: radial-gradient(circle at top, var(--bg-gradient-start), var(--bg-gradient-end) 55%);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Custom Modern Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-dark-violet);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.7);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background-color: var(--surface-dark);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--surface-border);
+    border-radius: 1rem;
+  }
+  
+  .text-gradient {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 50%, #f472b6 100%);
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+  }
+}
