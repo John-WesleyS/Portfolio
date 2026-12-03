@@ -14,6 +14,7 @@ export const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
+    // Keep every input in one state object while updating only the edited field.
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value
@@ -24,6 +25,7 @@ export const ContactForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // Validate before starting the async submission flow to avoid false success states.
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast.error("Please fill in all required fields.");
       return;

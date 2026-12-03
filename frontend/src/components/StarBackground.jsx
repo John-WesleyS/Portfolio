@@ -6,6 +6,7 @@ const StarBackground = () => {
   const [init, setInit] = useState(false);
 
   useEffect(() => {
+    // Load the slim engine once, then render particles after initialization completes.
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => {

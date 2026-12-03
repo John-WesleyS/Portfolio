@@ -15,6 +15,7 @@ export const Projects = () => {
 
   const categories = ["All", "Full Stack", "Frontend", "Backend"];
 
+  // Apply category and text filters together so each control narrows the same result set.
   const filteredProjects = portfolioData.projects.filter((project) => {
     const matchesCategory =
       activeCategory === "All" || project.category === activeCategory;

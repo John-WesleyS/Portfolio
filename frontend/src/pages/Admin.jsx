@@ -44,6 +44,7 @@ export const Admin = () => {
   const [projectsList, setProjectsList] = useState(portfolioData.projects);
 
   const toggleFeatured = (id) => {
+    // Update the selected project immutably so React refreshes the manager and metrics.
     setProjectsList((prev) =>
       prev.map((p) => {
         if (p.id === id) {
